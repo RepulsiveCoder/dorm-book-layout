@@ -1,0 +1,31 @@
+/*
+Font Downloaded from https://www.dafont.com/maldives-signature.font
+
+
+Note of the author
+Hello there,
+
+Thank you for downloading font by Timur type
+
+This demo font is for PERSONAL USE ONLY!
+
+But any donation are very appreciated.
+Paypal account for donation :
+
+https://www.paypal.com/paypalme/timurtype
+
+Link to purchase full version and commercial:
+https://timurtype.com/product/maldives-signature-font/
+If you need an extended license or corporate license, please contact me at 📩 timurtype.studio@gmail.com
+
+Please visit my store for more great fonts :
+https://timurtype.com/
+
+And follow my instagram for update more font : 📸 @timur.type
+
+//*/
+
+@font-face {
+    font-family: 'Malvides';
+    src: local('Malvides'), url(Malvides.otf) format('opentype');
+}

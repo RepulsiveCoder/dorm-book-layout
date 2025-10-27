@@ -1,0 +1,625 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #333;
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.house {
+    color: #000;
+    display: inline-block;
+    justify-content: center;
+    align-items: center;
+    background: #EEE;
+    flex-direction: column;
+    border: #6663 2px solid;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    margin-bottom: 25px;
+    zoom: 1;
+
+    label.house-label {
+        font-size: 30px;
+        font-weight: bold;
+        margin: 0px;
+        padding: 10px;
+        color: #FFF;
+        text-shadow: 1px 1px 2px #000;
+        display: block;
+        text-align: center;
+        position: relative;
+
+        .sticky-note {
+            width: 100px;
+            position: absolute;
+            top: 10px;
+            right: 200px;
+            color: #333;
+            font-family: 'Malvides', sans-serif;
+            font-size: 25px;
+            line-height: 25px;
+            letter-spacing: 3px;
+            font-weight: normal;
+            background-color: #ffe87c;
+            padding: 10px 15px 7px;
+            box-shadow: 4px 4px 6px 3px rgba(0, 0, 0, 0.6);
+            border-bottom-right-radius: 40% 15%;
+        }
+    }
+
+    &.ltr label.house-label .sticky-note {
+        right: auto;
+        left: 208px;
+    }
+
+    &.Khalid {
+        border-color: #0A04;
+        label.house-label {
+            background: #0A0;
+        }
+    }
+
+    &.Qasim {
+        border-color: #00A4;
+        label.house-label {
+            background: #00A;
+        }
+    }
+
+    &.Tariq {
+        border-color: #A004;
+        label.house-label {
+            background: #A00;
+        }
+    }
+
+    .floor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #DDD;
+        /* height: 220px; */
+        border: #000C 5px solid;
+        padding: 0px 25px 20px;
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #0005;
+            z-index: 1;
+            clip-path: polygon(25px 0, calc(100% - 25px) 0%, 100% 100%, 0% 100%);
+        }
+
+        .room {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            background: #FFF3;
+            height: 100%;
+            width: 260px;
+            height: 220px;
+            position: relative;
+            border: #0006 5px solid;
+            border-bottom: none;
+            border-right: none;
+
+            &:last-child {
+                border-right: #0006 5px solid;
+            }
+
+            &.small {
+                width: 175px;
+            }
+
+            &.box, &.single {
+                width: 140px;
+            }
+
+            &.verysmall {
+                width: 120px;
+            }
+
+            label {
+                font-weight: bold;
+                position: absolute;
+                margin: auto;
+                top: 50px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                white-space: nowrap;
+                text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+                &.sticky-note {
+                    top: 10px;
+                    left: 50%;
+                    transform: translateX(-50%) rotate(var(--random-angle));
+                    color: #333;
+                    font-family: 'Malvides', sans-serif;
+                    font-size: 18px;
+                    font-weight: normal;
+                    letter-spacing: 3px;
+                    background-color: #ffe87c;
+                    line-height: 18px;
+                    padding: 8px 12px 4px;
+                    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+                    border-bottom-right-radius: 40% 20%;
+                    cursor: pointer;
+                }
+            }
+
+            &.small .window {
+                width: min(calc(100% - 120px), 70px);
+            }
+
+            &.single .window {
+                width: min(calc(100% - 100px), 70px);
+            }
+
+            .window {
+                width: min(calc(50% - 60px), 80px);
+                height: 70px;
+                background: #87CEEB;
+                position: absolute;
+                display: flex;
+                top: 76px;
+                left: 10px;
+                padding: 2px;
+                border: 1px solid #0003;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                background-color: #666;
+                transition: all 0.8s 0.3s linear;
+                z-index: 4;
+
+                &.right {
+                    left: auto;
+                    right: 10px;
+                }
+
+                .pane {
+                    width: 100%;
+                    background: rgba(173, 216, 230, 0.7);
+                    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+                    margin: 1px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    transform-origin: left center;
+                    transition: transform 0.5s linear;
+
+                    .blocks {
+                        width: 50%;
+                        height: 15%;
+                        background: #FFF1;
+                        box-shadow: inset 0 0 10px #FFF3;
+                        margin: 3px;
+                        border: 1px solid #CCC4;
+                    }
+
+                    &:nth-child(even), &:last-child {
+                        transform-origin: right center;
+                    }
+
+                    &:nth-child(odd):hover {
+                        transform: perspective(1000px) rotateY(-100deg);
+                    }
+
+                    &:nth-child(even):hover, &:last-child:hover {
+                        transform: perspective(1000px) rotateY(100deg);
+                    }
+                }
+            }
+
+            &.window-left {
+                label.sticky-note {
+                    margin-left: 35px;
+                }
+
+                label.roomno {
+                    right: 20px;
+                    left: auto;
+                    transform: none;
+                }
+
+                .door-container {
+                    margin-left: auto;
+                    margin-right: 20px;
+                }
+
+                &.box, &.single {
+                    label.roomno {
+                        right: 10px;
+                    }
+
+                    label.sticky-note {
+                        margin-left: 30px;
+                    }
+
+                    .door-container {
+                        margin-left: auto;
+                        margin-right: 8px;
+                    }
+                }
+            }
+
+            &.window-right {
+                label.sticky-note {
+                    margin-left: -35px;
+                }
+
+                label.roomno {
+                    left: 20px;
+                    transform: none;
+                }
+
+                .door-container {
+                    margin-right: auto;
+                    margin-left: 20px;
+                }
+
+                &.box, &.single {
+                    label.roomno {
+                        left: 10px;
+                    }
+
+                    label.sticky-note {
+                        margin-left: -30px;
+                    }
+
+                    .door-container {
+                        margin-right: auto;
+                        margin-left: 8px;
+                    }
+                }
+            }
+
+            .seats {
+                width: min(calc(50% - 60px), 80px);
+                height: auto;
+                position: absolute;
+                bottom: 10px;
+                left: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                transition: all 0.8s 0.3s linear;
+
+                .bed {
+                    width: 80px;
+                    height: 30px;
+                    background: #157F7B;
+                    border: 1px solid #555;
+                    border-radius: 3px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    color: #FFF;
+                    font-weight: bold;
+                    font-family: Arial, sans-serif;
+                    position: relative;
+                    transition: all 0.2s linear;
+
+                    &.booked {
+                        background: #D2691E;
+                    }
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 3px;
+                        left: 3px;
+                        width: calc(100% - 6px);
+                        height: calc(100% - 6px);
+                        background-color: #0003;
+                    }
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: -5px;
+                        width: calc(100% + 5px);
+                        height: 100%;
+                        border: 1px solid #FFF3;
+                        box-sizing: border-box;
+                        border-left: 5px solid #157F7B;
+                    }
+
+                    &.booked::after {
+                        border-left-color: #D2691E;
+                    }
+
+                    .pillow {
+                        width: 12px;
+                        height: 19px;
+                        background: #FFF;
+                        border-radius: 3px;
+                        position: absolute;
+                        top: 4px;
+                        left: 4px;
+                        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+                        opacity: 0.7;
+                    }
+
+                    &:hover {
+                        color: #CFC;
+                        box-shadow: 0 0 15px 5px #157F7BAA;
+                    }
+
+                    &.booked:hover {
+                        color: #FCE;
+                        box-shadow: 0 0 15px 5px #D2691EAA;
+                    }
+                }
+
+                &.right {
+                    left: auto;
+                    right: 10px;
+                    .bed {
+                        &::after {
+                            left: auto;
+                            right: -5px;
+                            border: 1px solid #FFF3;
+                            border-right: 5px solid #157F7B;
+                        }
+
+                        &.booked::after {
+                            border-right-color: #D2691E;
+                        }
+
+                        .pillow {
+                            left: auto;
+                            right: 4px;
+                        }
+                    }
+                }
+            }
+
+            &.small .seats {
+                left: 5px;
+                width: min(calc(100% - 110px), 80px);
+
+                &.right {
+                    left: auto;
+                    right: 5px;
+                }
+            }
+
+            &.single {
+                .seats {
+                    left: 5px;
+                    width: min(calc(100% - 100px), 40px);
+                    bottom: 60px;
+
+                    .bed {
+                        height: 60px;
+                        width: 30px;
+                        &::after {
+                            left: 0;
+                            right: 0;
+                            top: -5px;
+                            height: calc(100% + 5px);
+                            width: 100%;
+                            border: 2px solid #FFF3;
+                            border-top: 5px solid #157F7B;
+                        }
+
+                        &.booked::after {
+                            border-top-color: #D2691E;
+                        }
+
+                        .pillow {
+                            width: 20px;
+                            height: 12px;
+                            left: 4px;
+                        }
+                    }
+
+                    &.right {
+                        left: auto;
+                        right: 5px;
+                    }
+                }
+            }
+
+            &.box {
+                .seats {
+                    width: min(calc(100% - 70px), 80px);
+
+                    .bed {
+                        height: 60px;
+                        width: 30px;
+                        margin-left: 20px;
+
+                        &:not(:first-child) {
+                            &::after {
+                                left: 0;
+                                right: 0;
+                                top: -5px;
+                                height: calc(100% + 5px);
+                                width: 100%;
+                                border: 2px solid #FFF3;
+                                border-top: 5px solid #157F7B;
+                            }
+
+                            &.booked::after {
+                                border-top-color: #D2691E;
+                            }
+
+                            .pillow {
+                                width: 19px;
+                                height: 12px;
+                                left: 5px;
+                                top: 4px;
+                            }
+                        }
+
+                        &:first-child {
+                            height: 30px;
+                            width: 80px;
+                            margin-bottom: 20px;
+                            margin-left: 0;
+                            margin-right: 0;
+                        }
+                    }
+                }
+
+                &.window-left .seats {
+                    justify-content: left;
+                    margin-left: -5px;
+
+                    .bed {
+                        margin-left: 0;
+                        margin-right: 20px;
+
+                        &:first-child {
+                            margin-right: 0;
+                        }
+                    }
+                }
+
+                &.window-right .seats {
+                    justify-content: right;
+                    margin-right: -5px;
+
+                    .bed {
+                        &:first-child::after{
+                            left: auto;
+                            right: -5px;
+                        }
+                    }
+                }
+            }
+
+            .door-container {
+                width: 70px;
+                height: 140px;
+                position: relative;
+
+                &.locked::before, &.reserved::before {
+                    content: "🔒";
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    color: #000;
+                    z-index: 10;
+                }
+
+                &.reserved::before {
+                    content: "Reserved";
+                    font-size: 8px;
+                    font-family: 'Lucida console', monospace;
+                    top: 5px;
+                }
+
+                .door-frame {
+                    cursor: pointer;
+                    width: 100%;
+                    height: 100%;
+                    background-color: transparent;
+                    border: #3b281fcc 5px solid;
+                    border-top-width: 10px;
+                    border-bottom: none;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                    position: relative;
+
+                    .door {
+                        width: 50%;
+                        height: 100%;
+                        background-color: #AF7C2B;
+                        border: 1px solid #755533;
+                        position: absolute;
+                        transform-origin: left center;
+                        transition: transform 0.8s 0.3s linear;
+                        z-index: 3;
+
+                        .blocks {
+                            width: 20px;
+                            height: 24%;
+                            background: #FFF1;
+                            box-shadow: inset 0 0 10px #FFF3;
+                            margin: 4px;
+                            border: 1px solid #CCC4;
+
+                            &:nth-child(2) {
+                                height: 40%;
+                            }
+                        }
+
+                        &::before {
+                            content: '';
+                            width: 30%;
+                            height: 8%;
+                            background-color: #EAB530;
+                            border-radius: 50%;
+                            position: absolute;
+                            right: 8%;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+                            z-index: 5;
+
+                        }
+
+                        &.right {
+                            right: 0;
+                            transform-origin: right center;
+                            &::before {
+                                left: 8%;
+                                right: auto;
+                            }
+                        }
+                    }
+                }
+
+                &:not(.locked):not(.closed) .door-frame:hover .door, &.open .door-frame .door {
+                    transform: perspective(1000px) rotateY(-160deg);
+                }
+                &:not(.locked):not(.closed) .door-frame:hover .door.right, &.open .door-frame .door.right {
+                    transform: perspective(1000px) rotateY(160deg);
+                }
+
+                &:not(.locked):not(.closed) .door-frame:hover .door::before {
+                    background-color: #FFD700;
+                }
+            }
+
+            .door-container:not(.locked):not(.closed):hover ~ .window, .door-container.open ~ .window {
+                opacity: 0.0;
+                z-index: 0;
+            }
+
+            .door-container:not(.locked):not(.closed):hover ~ .seats, .door-container.open ~ .seats {
+                opacity: 1.0;
+                visibility: visible;
+            }
+
+            .door-container:not(.open) ~ .seats {
+                opacity: 0.0;
+                visibility: hidden;
+                z-index: 2;
+            }
+
+            .door-container.open ~ .seats {
+                z-index: 5;
+            }
+        }
+    }
+}
